@@ -6,12 +6,12 @@
 // tree, read text, and verify that the values of widget properties are correct.
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:namer_app/main.dart';
+import 'package:namer_app/app.dart';
 
 void main() {
   testWidgets('Namer app shows prompt text', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const HomeSecApp());
+    await tester.pumpWidget(HomeSecApp());
 
     // Verify the splash content is shown.
     expect(find.text('HomeSec'), findsOneWidget);

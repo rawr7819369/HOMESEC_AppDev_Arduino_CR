@@ -15,10 +15,10 @@ class AdminGuard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<bool>(
-      valueListenable: MockSession.isAdmin,
-      builder: (context, isAdmin, _) {
-        if (isAdmin) return child;
+    return ValueListenableBuilder<MockUser?>(
+      valueListenable: MockSession.currentUser,
+      builder: (context, user, _) {
+        if (user?.isAdmin == true) return child;
         return const _AdminLockedScreen();
       },
     );

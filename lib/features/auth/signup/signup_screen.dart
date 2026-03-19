@@ -4,6 +4,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/widgets/custom_button.dart';
 import '../../../core/widgets/custom_text_field.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../services/mock_session.dart';
 
 enum SignUpRole { user, admin }
 
@@ -111,6 +112,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
     await Future<void>.delayed(const Duration(milliseconds: 900));
     if (!mounted) return;
     setState(() => _isLoading = false);
+    MockSession.signIn(
+      name: _nameC.text.trim(),
+      email: _emailC.text.trim(),
+      isAdmin: _role == SignUpRole.admin,
+    );
     widget.onCreatedAccount();
   }
 

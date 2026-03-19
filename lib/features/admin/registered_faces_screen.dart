@@ -87,9 +87,10 @@ class _RegisteredFacesScreenState extends State<RegisteredFacesScreen> {
           foregroundColor: kTextPrimary,
           title: const Text('Registered Faces'),
         ),
-        floatingActionButton: ValueListenableBuilder<bool>(
-          valueListenable: MockSession.isAdmin,
-          builder: (context, isAdmin, _) {
+        floatingActionButton: ValueListenableBuilder<MockUser?>(
+          valueListenable: MockSession.currentUser,
+          builder: (context, user, _) {
+            final isAdmin = user?.isAdmin == true;
             return FloatingActionButton(
               onPressed: isAdmin ? _openRegistration : null,
               backgroundColor: kPrimary,

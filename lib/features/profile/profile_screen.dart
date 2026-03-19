@@ -4,8 +4,10 @@ import '../../core/constants/app_colors.dart';
 import '../../core/widgets/custom_button.dart';
 import '../../core/widgets/glass_card.dart';
 import '../../services/mock_session.dart';
+import '../../app/main_shell.dart';
 import '../admin/admin_dashboard_screen.dart';
 import '../settings/settings_screen.dart';
+import '../welcome/welcome_flow_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -19,9 +21,10 @@ class ProfileScreen extends StatelessWidget {
         foregroundColor: kTextPrimary,
         title: const Text('Profile'),
         actions: [
-          ValueListenableBuilder<bool>(
-            valueListenable: MockSession.isAdmin,
-            builder: (context, isAdmin, _) {
+          ValueListenableBuilder<MockUser?>(
+            valueListenable: MockSession.currentUser,
+            builder: (context, user, _) {
+              final isAdmin = user?.isAdmin == true;
               return IconButton(
                 tooltip: isAdmin ? 'Admin Panel' : 'Admin Panel (locked)',
                 onPressed: () {
@@ -109,21 +112,38 @@ class ProfileScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          'Ivan Bautista',
-                          style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                fontWeight: FontWeight.w900,
-                              ),
+                        ValueListenableBuilder<MockUser?>(
+                          valueListenable: MockSession.currentUser,
+                          builder: (context, user, _) {
+                            return Text(
+                              user?.name ?? 'Guest',
+                              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                    fontWeight: FontWeight.w900,
+                                  ),
+                            );
+                          },
                         ),
                         const SizedBox(height: 4),
-                        Text(
-                          'ivan@example.com',
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                color: kTextSecondary,
-                              ),
+                        ValueListenableBuilder<MockUser?>(
+                          valueListenable: MockSession.currentUser,
+                          builder: (context, user, _) {
+                            return Text(
+                              user?.email ?? 'Not signed in',
+                              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    color: kTextSecondary,
+                                  ),
+                            );
+                          },
                         ),
                         const SizedBox(height: 10),
-                        _RoleChip(label: 'Admin'),
+                        ValueListenableBuilder<MockUser?>(
+                          valueListenable: MockSession.currentUser,
+                          builder: (context, user, _) {
+                            return _RoleChip(
+                              label: (user?.isAdmin ?? false) ? 'Admin' : 'User',
+                            );
+                          },
+                        ),
                       ],
                     ),
                   ),
@@ -225,8 +245,21 @@ class ProfileScreen extends StatelessWidget {
               label: 'Sign Out',
               icon: Icons.logout_rounded,
               onPressed: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Signed out (mock).')),
+                MockSession.signOut();
+                Navigator.of(context).pushAndRemoveUntil(
+                  MaterialPageRoute<void>(
+                    builder: (_) => WelcomeFlowScreen(
+                      onAuthed: () {
+                        Navigator.of(context).pushAndRemoveUntil(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const MainShell(),
+                          ),
+                          (route) => false,
+                        );
+                      },
+                    ),
+                  ),
+                  (route) => false,
                 );
               },
             ),

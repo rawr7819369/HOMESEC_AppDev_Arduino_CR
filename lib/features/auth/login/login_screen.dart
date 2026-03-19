@@ -4,6 +4,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/widgets/custom_button.dart';
 import '../../../core/widgets/custom_text_field.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../services/mock_session.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({
@@ -64,6 +65,13 @@ class _LoginScreenState extends State<LoginScreen> {
     await Future<void>.delayed(const Duration(milliseconds: 800));
     if (!mounted) return;
     setState(() => _isLoading = false);
+    final email = _emailC.text.trim();
+    // Phase 1 mock: treat emails containing "admin" as admin.
+    MockSession.signIn(
+      name: email.split('@').first.isEmpty ? 'User' : email.split('@').first,
+      email: email,
+      isAdmin: email.toLowerCase().contains('admin'),
+    );
     widget.onSignedIn();
   }
 

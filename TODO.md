@@ -7,11 +7,11 @@
 ## 📦 PHASE 0 — Project Initialization
 | # | Task | Status | Notes |
 |---|------|--------|-------|
-| 0.1 | Create Flutter project (`flutter create homesec`) | ⬜ | |
-| 0.2 | Set up folder structure per MASTER_PROMPT.md | ⬜ | |
+| 0.1 | Create Flutter project (`flutter create homesec`) | ✅ Done | Project already exists in this folder |
+| 0.2 | Set up folder structure per MASTER_PROMPT.md | ✅ Done | Added missing core/app/router/theme/utils/services/models folders as needed |
 | 0.3 | Configure `pubspec.yaml` with all dependencies | ✅ Done | Phase 1.1 dependency set added |
 | 0.4 | Run `flutter pub get` — verify no conflicts | ✅ Done | Completed successfully on 2026-03-19 |
-| 0.5 | Set up `app.dart` with GoRouter and MaterialApp | ⬜ | |
+| 0.5 | Set up `app.dart` with GoRouter and MaterialApp | ✅ Done | `lib/app.dart` + `core/router/app_router.dart` (GoRouter) |
 | 0.6 | Connect project to GitHub repository | ⬜ | Optional but recommended |
 
 ---
@@ -23,14 +23,14 @@
 |---|------|--------|-------|
 | 1A.1 | `app_colors.dart` — full color palette | ✅ Done | `lib/core/constants/app_colors.dart` |
 | 1A.2 | `app_text_styles.dart` — Poppins type scale | ✅ Done | `lib/core/constants/app_text_styles.dart` |
-| 1A.3 | `app_strings.dart` — all string constants | ⬜ | |
-| 1A.4 | `app_theme.dart` — full dark ThemeData | ⬜ | |
+| 1A.3 | `app_strings.dart` — all string constants | ✅ Done | `lib/core/constants/app_strings.dart` |
+| 1A.4 | `app_theme.dart` — full dark ThemeData | ✅ Done | `lib/core/theme/app_theme.dart` |
 | 1A.5 | `glass_card.dart` — reusable glassmorphism widget | ✅ Done | `lib/core/widgets/glass_card.dart` |
 | 1A.6 | `custom_button.dart` — Primary, Secondary, Danger variants | ✅ Done | `lib/core/widgets/custom_button.dart` |
 | 1A.7 | `custom_text_field.dart` — with validation + password toggle | ✅ Done | `lib/core/widgets/custom_text_field.dart` |
-| 1A.8 | `loading_overlay.dart` — fullscreen loading state | ⬜ | |
+| 1A.8 | `loading_overlay.dart` — fullscreen loading state | ✅ Done | `lib/core/widgets/loading_overlay.dart` |
 | 1A.9 | `status_badge.dart` — colored status chip widget | ✅ Done | `lib/core/widgets/status_badge.dart` |
-| 1A.10 | `app_router.dart` — GoRouter with all named routes defined | ⬜ | |
+| 1A.10 | `app_router.dart` — GoRouter with all named routes defined | ✅ Done | `lib/core/router/app_router.dart` |
 
 ### 1B — Auth Screens
 | # | Task | Status | Notes |
