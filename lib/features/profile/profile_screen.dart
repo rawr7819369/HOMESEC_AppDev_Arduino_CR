@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/widgets/custom_button.dart';
 import '../../core/widgets/glass_card.dart';
+import '../../services/mock_session.dart';
+import '../admin/admin_dashboard_screen.dart';
 import '../settings/settings_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -17,6 +19,25 @@ class ProfileScreen extends StatelessWidget {
         foregroundColor: kTextPrimary,
         title: const Text('Profile'),
         actions: [
+          ValueListenableBuilder<bool>(
+            valueListenable: MockSession.isAdmin,
+            builder: (context, isAdmin, _) {
+              return IconButton(
+                tooltip: isAdmin ? 'Admin Panel' : 'Admin Panel (locked)',
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const AdminDashboardScreen(),
+                    ),
+                  );
+                },
+                icon: Icon(
+                  Icons.admin_panel_settings_rounded,
+                  color: isAdmin ? kPrimary : kTextSecondary,
+                ),
+              );
+            },
+          ),
           IconButton(
             tooltip: 'Settings',
             onPressed: () {

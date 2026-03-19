@@ -18,6 +18,10 @@ void main() {
   runApp(const HomeSecApp());
 }
 
+final GlobalKey<NavigatorState> _navKey = GlobalKey<NavigatorState>();
+final GlobalKey<ScaffoldMessengerState> _messengerKey =
+    GlobalKey<ScaffoldMessengerState>();
+
 class HomeSecApp extends StatelessWidget {
   const HomeSecApp({super.key});
 
@@ -26,6 +30,8 @@ class HomeSecApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'HomeSec',
+      navigatorKey: _navKey,
+      scaffoldMessengerKey: _messengerKey,
       theme: ThemeData(
         brightness: Brightness.dark,
         scaffoldBackgroundColor: kBackground,
@@ -37,92 +43,87 @@ class HomeSecApp extends StatelessWidget {
         textTheme: buildHomeSecTextTheme(),
         useMaterial3: true,
       ),
-      home: Builder(
-        builder: (context) {
-          return SplashScreen(
-            onFinished: () {
-              Navigator.of(context).pushReplacement(
-                MaterialPageRoute<void>(
-                  builder: (_) => WelcomeScreen(
-                    onGetStarted: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => SignUpScreen(
-                            onCreatedAccount: () {
-                              Navigator.of(context).pushAndRemoveUntil(
-                                MaterialPageRoute<void>(
-                                  builder: (_) => const MainShell(),
-                                ),
-                                (route) => false,
-                              );
-                            },
-                            onGoToSignIn: () {
-                              Navigator.of(context).push(
-                                MaterialPageRoute<void>(
-                                  builder: (_) => LoginScreen(
-                                    onSignedIn: () {
-                                      Navigator.of(context).pushAndRemoveUntil(
-                                        MaterialPageRoute<void>(
-                                          builder: (_) => const MainShell(),
-                                        ),
-                                        (route) => false,
-                                      );
-                                    },
-                                    onGoToSignUp: () {
-                                      // Already on Sign Up flow from Welcome.
-                                      ScaffoldMessenger.of(context).showSnackBar(
-                                        const SnackBar(
-                                          content: Text('You are already signing up.'),
-                                        ),
-                                      );
-                                    },
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                      );
-                    },
-                    onSignIn: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => LoginScreen(
-                            onSignedIn: () {
-                              Navigator.of(context).pushAndRemoveUntil(
-                                MaterialPageRoute<void>(
-                                  builder: (_) => const MainShell(),
-                                ),
-                                (route) => false,
-                              );
-                            },
-                            onGoToSignUp: () {
-                              Navigator.of(context).push(
-                                MaterialPageRoute<void>(
-                                  builder: (_) => SignUpScreen(
-                                    onCreatedAccount: () {
-                                      Navigator.of(context).pushAndRemoveUntil(
-                                        MaterialPageRoute<void>(
-                                          builder: (_) => const MainShell(),
-                                        ),
-                                        (route) => false,
-                                      );
-                                    },
-                                    onGoToSignIn: () {
-                                      Navigator.of(context).pop();
-                                    },
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                ),
-              );
-            },
+      home: SplashScreen(
+        onFinished: () {
+          _navKey.currentState?.pushReplacement(
+            MaterialPageRoute<void>(
+              builder: (_) => WelcomeScreen(
+                onGetStarted: () {
+                  _navKey.currentState?.push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => SignUpScreen(
+                        onCreatedAccount: () {
+                          _navKey.currentState?.pushAndRemoveUntil(
+                            MaterialPageRoute<void>(
+                              builder: (_) => const MainShell(),
+                            ),
+                            (route) => false,
+                          );
+                        },
+                        onGoToSignIn: () {
+                          _navKey.currentState?.push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => LoginScreen(
+                                onSignedIn: () {
+                                  _navKey.currentState?.pushAndRemoveUntil(
+                                    MaterialPageRoute<void>(
+                                      builder: (_) => const MainShell(),
+                                    ),
+                                    (route) => false,
+                                  );
+                                },
+                                onGoToSignUp: () {
+                                  _messengerKey.currentState?.showSnackBar(
+                                    const SnackBar(
+                                      content: Text('You are already signing up.'),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  );
+                },
+                onSignIn: () {
+                  _navKey.currentState?.push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => LoginScreen(
+                        onSignedIn: () {
+                          _navKey.currentState?.pushAndRemoveUntil(
+                            MaterialPageRoute<void>(
+                              builder: (_) => const MainShell(),
+                            ),
+                            (route) => false,
+                          );
+                        },
+                        onGoToSignUp: () {
+                          _navKey.currentState?.push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => SignUpScreen(
+                                onCreatedAccount: () {
+                                  _navKey.currentState?.pushAndRemoveUntil(
+                                    MaterialPageRoute<void>(
+                                      builder: (_) => const MainShell(),
+                                    ),
+                                    (route) => false,
+                                  );
+                                },
+                                onGoToSignIn: () {
+                                  _navKey.currentState?.pop();
+                                },
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
           );
         },
       ),
